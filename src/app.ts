@@ -1,16 +1,32 @@
-import express from "express";
+import express, { NextFunction, Request, Response } from "express";
 import mongoose from "mongoose";
-import router from './routes';
+import path from "path";
+import "dotenv/config";
+
+import router from "./routes";
 
 const app = express();
-
-mongoose.set("strictQuery", true);
-mongoose.connect("mongodb://127.0.0.1:27017/mestodb");
-
+const { PORT = 3000 } = process.env;
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
+
+app.use((req: Request, res: Response, next: NextFunction) => {
+  req.user = {
+    _id: "604a05061fcec543a42d682",
+  };
+
+  next();
+});
 
 app.use(router);
 
-app.listen(3000, () => {
-  console.log("Server listeting on port", 3000);
-});
+const connect = async () => {
+  mongoose.set("strictQuery", true);
+  await mongoose.connect("mongodb://127.0.0.1:27017/parrots");
+  console.log("Подключились к базе");
+
+  await app.listen(PORT);
+  console.log("Сервер запущен на порту:", PORT);
+};
+
+connect();

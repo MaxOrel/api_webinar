@@ -1,26 +1,32 @@
-import mongoose from "mongoose";
-import isURL from "validator/lib/isURL";
+import mongoose from 'mongoose';
 
-const userSchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      required: true,
-      minlength: [2, "Минимальная длинна 2 символа"],
-    },
-
-    avatar: {
-      type: String,
-      required: {
-        value: true,
-        message: "Обязательное поле",
+const userSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+    minlength: [2, 'Минимальная длинна 2 символа'],
+  },
+  profilePic: {
+    type: String,
+  },
+  location: {
+    type: String,
+  },
+  favBirdQuote: {
+    type: String,
+  },
+  parrotsOwned: [
+    {
+      name: {
+        type: String,
       },
-      validate: [(data: string) => isURL(data), 'Не валидный аватар'],
+      favoriteToys: {
+        type: Array,
+      },
     },
-  },
-  {
-    versionKey: false,
-  },
-);
+  ],
+}, {
+  versionKey: false,
+});
 
-export default mongoose.model("user", userSchema);
+export default mongoose.model('user', userSchema);
