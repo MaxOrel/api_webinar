@@ -25,6 +25,7 @@
         "allow": ["_id"]
       }
     ],
+    "quotes": "off",
     "import/extensions": [
       "error",
       "ignorePackages",
