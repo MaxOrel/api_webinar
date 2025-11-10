@@ -5,12 +5,6 @@ export interface IUser extends Document {
   profilePic: string;
   location: string;
   favBirdQuote: string;
-  parrotsOwned: [
-    {
-      name: string;
-      favoriteToys: [string];
-    }
-  ];
 }
 
 const userSchema = new Schema<IUser>(
@@ -29,18 +23,20 @@ const userSchema = new Schema<IUser>(
     favBirdQuote: {
       type: String,
     },
-    parrotsOwned: [
-      {
-        name: {
-          type: String,
-        },
-        favoriteToys: {
-          type: Array,
-        },
-      },
-    ],
   },
-  { versionKey: false, timestamps: true },
+  {
+    versionKey: false,
+    timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
+  },
 );
+
+// Виртуальное поле для получения попугаев пользователя
+userSchema.virtual("parrots", {
+  ref: "parrot",
+  localField: "_id",
+  foreignField: "owner",
+});
 
 export default model<IUser>("user", userSchema);

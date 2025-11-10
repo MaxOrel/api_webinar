@@ -13,7 +13,7 @@ export const getAllUsers = async (
   next: NextFunction
 ) => {
   try {
-    const users = await User.find({});
+    const users = await User.find({}).populate("parrots");
     res.send(users);
   } catch (error) {
     next(error);
@@ -27,9 +27,9 @@ export const getUserById = async (
 ) => {
   try {
     const { userId } = req.params;
-    const user = await User.findById(userId).orFail(
-      () => new NotFoundError("Пользователь не найден")
-    );
+    const user = await User.findById(userId)
+      .populate("parrots")
+      .orFail(() => new NotFoundError("Пользователь не найден"));
     res.send(user);
   } catch (error) {
     if (error instanceof MongooseError.CastError) {
@@ -46,13 +46,12 @@ export const createUser = async (
   next: NextFunction
 ) => {
   try {
-    const { name, profilePic, location, favBirdQuote, parrotsOwned } = req.body;
+    const { name, profilePic, location, favBirdQuote } = req.body;
     const newUser = await User.create({
       name,
       profilePic,
       location,
       favBirdQuote,
-      parrotsOwned,
     });
     return res.status(constants.HTTP_STATUS_CREATED).send(newUser);
   } catch (error) {

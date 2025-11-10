@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAP Client - Parrots Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 16px;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 100px;
+            font-family: monospace;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .response h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .response pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .error {
+            border-left-color: #e74c3c;
+        }
+
+        .error h3 {
+            color: #e74c3c;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SOAP Client - Parrots Service</h1>
+        <p class="subtitle">Тестирование SOAP API для управления пользователями и попугаями</p>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('users')">Пользователи</button>
+            <button class="tab" onclick="switchTab('parrots')">Попугаи</button>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users-tab" class="tab-content active">
+            <h2>Операции с пользователями</h2>
+
+            <div class="form-group">
+                <button onclick="getAllUsers()">Получить всех пользователей</button>
+            </div>
+
+            <div class="form-group">
+                <label>Получить пользователя по ID</label>
+                <div class="grid">
+                    <input type="text" id="getUserId" placeholder="User ID">
+                    <button onclick="getUserById()">Получить</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Создать пользователя</label>
+                <input type="text" id="createUserName" placeholder="Имя">
+                <input type="text" id="createUserPic" placeholder="URL фото (опционально)">
+                <input type="text" id="createUserLocation" placeholder="Местоположение (опционально)">
+                <input type="text" id="createUserQuote" placeholder="Любимая цитата (опционально)">
+                <button onclick="createUser()">Создать</button>
+            </div>
+
+            <div class="form-group">
+                <label>Удалить пользователя</label>
+                <div class="grid">
+                    <input type="text" id="deleteUserId" placeholder="User ID">
+                    <button onclick="deleteUser()">Удалить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parrots Tab -->
+        <div id="parrots-tab" class="tab-content">
+            <h2>Операции с попугаями</h2>
+
+            <div class="form-group">
+                <button onclick="getAllParrots()">Получить всех попугаев</button>
+            </div>
+
+            <div class="form-group">
+                <label>Получить попугая по ID</label>
+                <div class="grid">
+                    <input type="text" id="getParrotId" placeholder="Parrot ID">
+                    <button onclick="getParrotById()">Получить</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Получить попугаев пользователя</label>
+                <div class="grid">
+                    <input type="text" id="getParrotsByUserId" placeholder="User ID">
+                    <button onclick="getParrotsByUserId()">Получить</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Создать попугая</label>
+                <input type="text" id="createParrotName" placeholder="Кличка">
+                <input type="text" id="createParrotSpecies" placeholder="Вид">
+                <input type="number" id="createParrotAge" placeholder="Возраст">
+                <input type="text" id="createParrotToys" placeholder="Любимые игрушки (через запятую)">
+                <input type="text" id="createParrotOwner" placeholder="Owner ID">
+                <button onclick="createParrot()">Создать</button>
+            </div>
+
+            <div class="form-group">
+                <label>Обновить попугая</label>
+                <input type="text" id="updateParrotId" placeholder="Parrot ID">
+                <input type="text" id="updateParrotName" placeholder="Кличка">
+                <input type="text" id="updateParrotSpecies" placeholder="Вид">
+                <input type="number" id="updateParrotAge" placeholder="Возраст">
+                <input type="text" id="updateParrotToys" placeholder="Любимые игрушки (через запятую)">
+                <input type="text" id="updateParrotOwner" placeholder="Owner ID">
+                <button onclick="updateParrot()">Обновить</button>
+            </div>
+
+            <div class="form-group">
+                <label>Удалить попугая</label>
+                <div class="grid">
+                    <input type="text" id="deleteParrotId" placeholder="Parrot ID">
+                    <button onclick="deleteParrot()">Удалить</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="response"></div>
+    </div>
+
+    <script>
+        const SOAP_ENDPOINT = 'http://localhost:3006/soap';
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+
+            document.getElementById('response').innerHTML = '';
+        }
+
+        function showResponse(data, isError = false) {
+            const responseDiv = document.getElementById('response');
+            const className = isError ? 'response error' : 'response';
+            responseDiv.innerHTML = `
+                <div class="${className}">
+                    <h3>${isError ? 'Ошибка' : 'Ответ'}</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                </div>
+            `;
+        }
+
+        async function sendSOAPRequest(soapAction, soapBody) {
+            const soapEnvelope = `<?xml version="1.0" encoding="utf-8"?>
+                <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+                               xmlns:tns="http://localhost:3006/wsdl">
+                    <soap:Body>
+                        ${soapBody}
+                    </soap:Body>
+                </soap:Envelope>`;
+
+            try {
+                const response = await fetch(SOAP_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/xml; charset=utf-8',
+                        'SOAPAction': soapAction
+                    },
+                    body: soapEnvelope
+                });
+
+                const text = await response.text();
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(text, 'text/xml');
+
+                showResponse({
+                    status: response.status,
+                    xml: text,
+                    parsed: xmlToJson(xmlDoc)
+                });
+            } catch (error) {
+                showResponse(error.message, true);
+            }
+        }
+
+        function xmlToJson(xml) {
+            const obj = {};
+            if (xml.nodeType === 1) {
+                if (xml.attributes.length > 0) {
+                    obj['@attributes'] = {};
+                    for (let j = 0; j < xml.attributes.length; j++) {
+                        const attribute = xml.attributes.item(j);
+                        obj['@attributes'][attribute.nodeName] = attribute.nodeValue;
+                    }
+                }
+            } else if (xml.nodeType === 3) {
+                obj = xml.nodeValue;
+            }
+            if (xml.hasChildNodes()) {
+                for (let i = 0; i < xml.childNodes.length; i++) {
+                    const item = xml.childNodes.item(i);
+                    const nodeName = item.nodeName;
+                    if (typeof obj[nodeName] === 'undefined') {
+                        obj[nodeName] = xmlToJson(item);
+                    } else {
+                        if (typeof obj[nodeName].push === 'undefined') {
+                            const old = obj[nodeName];
+                            obj[nodeName] = [];
+                            obj[nodeName].push(old);
+                        }
+                        obj[nodeName].push(xmlToJson(item));
+                    }
+                }
+            }
+            return obj;
+        }
+
+        // User operations
+        function getAllUsers() {
+            sendSOAPRequest('GetAllUsers', '<tns:GetAllUsers/>');
+        }
+
+        function getUserById() {
+            const id = document.getElementById('getUserId').value;
+            sendSOAPRequest('GetUserById', `<tns:GetUserById><tns:id>${id}</tns:id></tns:GetUserById>`);
+        }
+
+        function createUser() {
+            const name = document.getElementById('createUserName').value;
+            const pic = document.getElementById('createUserPic').value;
+            const location = document.getElementById('createUserLocation').value;
+            const quote = document.getElementById('createUserQuote').value;
+
+            sendSOAPRequest('CreateUser', `
+                <tns:CreateUser>
+                    <tns:name>${name}</tns:name>
+                    <tns:profilePic>${pic}</tns:profilePic>
+                    <tns:location>${location}</tns:location>
+                    <tns:favBirdQuote>${quote}</tns:favBirdQuote>
+                </tns:CreateUser>
+            `);
+        }
+
+        function deleteUser() {
+            const id = document.getElementById('deleteUserId').value;
+            sendSOAPRequest('DeleteUser', `<tns:DeleteUser><tns:id>${id}</tns:id></tns:DeleteUser>`);
+        }
+
+        // Parrot operations
+        function getAllParrots() {
+            sendSOAPRequest('GetAllParrots', '<tns:GetAllParrots/>');
+        }
+
+        function getParrotById() {
+            const id = document.getElementById('getParrotId').value;
+            sendSOAPRequest('GetParrotById', `<tns:GetParrotById><tns:id>${id}</tns:id></tns:GetParrotById>`);
+        }
+
+        function getParrotsByUserId() {
+            const userId = document.getElementById('getParrotsByUserId').value;
+            sendSOAPRequest('GetParrotsByUserId', `<tns:GetParrotsByUserId><tns:userId>${userId}</tns:userId></tns:GetParrotsByUserId>`);
+        }
+
+        function createParrot() {
+            const name = document.getElementById('createParrotName').value;
+            const species = document.getElementById('createParrotSpecies').value;
+            const age = document.getElementById('createParrotAge').value;
+            const toys = document.getElementById('createParrotToys').value.split(',').map(t => t.trim());
+            const owner = document.getElementById('createParrotOwner').value;
+
+            const toysXml = toys.map(toy => `<item>${toy}</item>`).join('');
+
+            sendSOAPRequest('CreateParrot', `
+                <tns:CreateParrot>
+                    <tns:name>${name}</tns:name>
+                    <tns:species>${species}</tns:species>
+                    <tns:age>${age}</tns:age>
+                    <tns:favoriteToys>${toysXml}</tns:favoriteToys>
+                    <tns:owner>${owner}</tns:owner>
+                </tns:CreateParrot>
+            `);
+        }
+
+        function updateParrot() {
+            const id = document.getElementById('updateParrotId').value;
+            const name = document.getElementById('updateParrotName').value;
+            const species = document.getElementById('updateParrotSpecies').value;
+            const age = document.getElementById('updateParrotAge').value;
+            const toys = document.getElementById('updateParrotToys').value.split(',').map(t => t.trim());
+            const owner = document.getElementById('updateParrotOwner').value;
+
+            const toysXml = toys.map(toy => `<item>${toy}</item>`).join('');
+
+            sendSOAPRequest('UpdateParrot', `
+                <tns:UpdateParrot>
+                    <tns:id>${id}</tns:id>
+                    <tns:name>${name}</tns:name>
+                    <tns:species>${species}</tns:species>
+                    <tns:age>${age}</tns:age>
+                    <tns:favoriteToys>${toysXml}</tns:favoriteToys>
+                    <tns:owner>${owner}</tns:owner>
+                </tns:UpdateParrot>
+            `);
+        }
+
+        function deleteParrot() {
+            const id = document.getElementById('deleteParrotId').value;
+            sendSOAPRequest('DeleteParrot', `<tns:DeleteParrot><tns:id>${id}</tns:id></tns:DeleteParrot>`);
+        }
+    </script>
+</body>
+</html>
