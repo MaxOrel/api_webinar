@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import './Form.css';
 
@@ -13,7 +13,7 @@ function Form() {
     favBirdQuote: '',
     profilePic: '/profile-images/mary-dark.png'
   });
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -29,7 +29,7 @@ function Form() {
     axios.post('http://localhost:3005/users', form)
       .then(res => {
         alert('Пользователь создан! Теперь можно добавить попугаев.');
-        history.push(`/friends/${res.data._id}`);
+        navigate(`/friends/${res.data._id}`);
       })
       .catch(err => {
         console.error('Error creating user:', err);

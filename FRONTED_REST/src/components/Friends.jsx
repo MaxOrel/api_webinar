@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useRouteMatch, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { getHeaders, getCookie } from '../utils';
 
 import './Friends.css';
 
 function Friends() {
-  const { path } = useRouteMatch();
   const [friends, setFriends] = useState([]);
   const [isFetched, setFetched] = useState(false);
 
@@ -29,7 +28,7 @@ function Friends() {
       const parrotsCount = friend.parrots ? friend.parrots.length : 0;
       return (
         <li className="friend-preview" key={friend._id} >
-          <Link to={`${path}/${friend._id}`}>
+          <Link to={`/friends/${friend._id}`}>
             <img className="friend-preview__image" src={friend.profilePic || '/profile-images/mary-dark.png'} alt=""/>
             <div>
               <span className="friend-preview__name">{friend.name}</span>

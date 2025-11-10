@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useParams, useHistory } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 import './Friend.css';
 
 function Friend() {
   const { id } = useParams();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [friend, setFriend] = useState(null);
   const [parrots, setParrots] = useState([]);
   const [showForm, setShowForm] = useState(false);
@@ -188,7 +188,7 @@ function Friend() {
         )}
       </div>
 
-      <button className="button button_type_back" onClick={() => history.goBack()}>
+      <button className="button button_type_back" onClick={() => navigate(-1)}>
         Назад
       </button>
     </div>
