@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
+import cors from "cors";
 import * as soap from "soap";
 import fs from "fs";
 import path from "path";
@@ -10,6 +11,7 @@ const app = express();
 const { PORT = "3006", MONGO_URL = "mongodb://127.0.0.1:27017/soap_parrots" } =
   process.env;
 
+app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../public")));
 

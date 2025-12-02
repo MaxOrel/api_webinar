@@ -26,7 +26,7 @@ function Form() {
       return;
     }
 
-    axios.post('http://localhost:3005/users', form)
+    axios.post('http://localhost:4000/api/users', form)
       .then(res => {
         alert('Пользователь создан! Теперь можно добавить попугаев.');
         navigate(`/friends/${res.data._id}`);

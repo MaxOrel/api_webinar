@@ -23,7 +23,7 @@ function Friend() {
   }, [id]);
 
   const loadUser = () => {
-    axios.get(`http://localhost:3005/users/${id}`)
+    axios.get(`http://localhost:4000/api/users/${id}`)
       .then(res => {
         setFriend(res.data);
       })
@@ -33,7 +33,7 @@ function Friend() {
   };
 
   const loadParrots = () => {
-    axios.get(`http://localhost:3005/users/${id}/parrots`)
+    axios.get(`http://localhost:4000/api/users/${id}/parrots`)
       .then(res => {
         setParrots(res.data);
       })
@@ -61,7 +61,7 @@ function Friend() {
       owner: id
     };
 
-    axios.post('http://localhost:3005/parrots', parrotData)
+    axios.post('http://localhost:4000/api/parrots', parrotData)
       .then(res => {
         alert('Попугай добавлен!');
         setParrotForm({ name: '', species: '', age: '', favoriteToys: '' });
@@ -77,7 +77,7 @@ function Friend() {
   const handleDeleteParrot = (parrotId) => {
     if (!window.confirm('Удалить попугая?')) return;
 
-    axios.delete(`http://localhost:3005/parrots/${parrotId}`)
+    axios.delete(`http://localhost:4000/api/parrots/${parrotId}`)
       .then(() => {
         alert('Попугай удалён');
         loadParrots();

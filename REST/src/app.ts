@@ -20,7 +20,7 @@ app.use((_req, res: Response<unknown, AuthContext>, next) => {
 });
 app.use(express.static(path.join(__dirname, "public")));
 
-app.use(router);
+app.use("/api", router);
 
 app.use(errorHandler);
 

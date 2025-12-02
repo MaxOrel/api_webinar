@@ -1,0 +1,419 @@
+{
+	"info": {
+		"_postman_id": "c3d4e5f6-g7h8-9012-cdef-gh3456789012",
+		"name": "Parrot Society GraphQL API",
+		"description": "GraphQL API коллекция для управления пользователями и попугаями в Parrot Friendship Society",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Queries",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query GetAllUsers {\n  users {\n    id\n    name\n    profilePic\n    location\n    favBirdQuote\n    createdAt\n    updatedAt\n    parrots {\n      id\n      name\n      species\n      age\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Получить список всех пользователей с их попугаями"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User By ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query GetUserById($id: ID!) {\n  user(id: $id) {\n    id\n    name\n    profilePic\n    location\n    favBirdQuote\n    createdAt\n    updatedAt\n    parrots {\n      id\n      name\n      species\n      age\n      favoriteToys\n    }\n  }\n}",
+								"variables": "{\n  \"id\": \"USER_ID_HERE\"\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Получить пользователя по ID с его попугаями"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Parrots",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query GetAllParrots {\n  parrots {\n    id\n    name\n    species\n    age\n    favoriteToys\n    createdAt\n    updatedAt\n    owner {\n      id\n      name\n      location\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Получить список всех попугаев с информацией о владельцах"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Parrot By ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query GetParrotById($id: ID!) {\n  parrot(id: $id) {\n    id\n    name\n    species\n    age\n    favoriteToys\n    createdAt\n    updatedAt\n    owner {\n      id\n      name\n      location\n      favBirdQuote\n    }\n  }\n}",
+								"variables": "{\n  \"id\": \"PARROT_ID_HERE\"\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Получить попугая по ID с информацией о владельце"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Parrots By User ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query GetParrotsByUserId($userId: ID!) {\n  parrotsByUserId(userId: $userId) {\n    id\n    name\n    species\n    age\n    favoriteToys\n    createdAt\n    updatedAt\n  }\n}",
+								"variables": "{\n  \"userId\": \"USER_ID_HERE\"\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Получить всех попугаев конкретного пользователя"
+					},
+					"response": []
+				}
+			],
+			"description": "GraphQL Query операции для чтения данных"
+		},
+		{
+			"name": "Mutations",
+			"item": [
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation CreateUser($input: CreateUserInput!) {\n  createUser(input: $input) {\n    id\n    name\n    profilePic\n    location\n    favBirdQuote\n    createdAt\n    updatedAt\n  }\n}",
+								"variables": "{\n  \"input\": {\n    \"name\": \"Иван Попугаев\",\n    \"profilePic\": \"/profile-images/mary-dark.png\",\n    \"location\": \"Москва\",\n    \"favBirdQuote\": \"Попугаи - это счастье с перьями!\"\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Создать нового пользователя"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation UpdateUser($id: ID!, $input: UpdateUserInput!) {\n  updateUser(id: $id, input: $input) {\n    id\n    name\n    profilePic\n    location\n    favBirdQuote\n    updatedAt\n  }\n}",
+								"variables": "{\n  \"id\": \"USER_ID_HERE\",\n  \"input\": {\n    \"location\": \"Санкт-Петербург\",\n    \"favBirdQuote\": \"Попугаи - лучшие друзья!\"\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Обновить данные пользователя"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation DeleteUser($id: ID!) {\n  deleteUser(id: $id) {\n    success\n    message\n  }\n}",
+								"variables": "{\n  \"id\": \"USER_ID_HERE\"\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Удалить пользователя"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Parrot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation CreateParrot($input: CreateParrotInput!) {\n  createParrot(input: $input) {\n    id\n    name\n    species\n    age\n    favoriteToys\n    createdAt\n    updatedAt\n    owner {\n      id\n      name\n      location\n    }\n  }\n}",
+								"variables": "{\n  \"input\": {\n    \"name\": \"Кеша\",\n    \"species\": \"Волнистый попугай\",\n    \"age\": 3,\n    \"favoriteToys\": [\"зеркало\", \"колокольчик\", \"качели\"],\n    \"owner\": \"USER_ID_HERE\"\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Создать нового попугая"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Parrot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation UpdateParrot($id: ID!, $input: UpdateParrotInput!) {\n  updateParrot(id: $id, input: $input) {\n    id\n    name\n    species\n    age\n    favoriteToys\n    updatedAt\n    owner {\n      id\n      name\n    }\n  }\n}",
+								"variables": "{\n  \"id\": \"PARROT_ID_HERE\",\n  \"input\": {\n    \"age\": 4,\n    \"favoriteToys\": [\"зеркало\", \"колокольчик\", \"качели\", \"мячик\"]\n  }\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Обновить данные попугая"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Parrot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation DeleteParrot($id: ID!) {\n  deleteParrot(id: $id) {\n    success\n    message\n  }\n}",
+								"variables": "{\n  \"id\": \"PARROT_ID_HERE\"\n}"
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Удалить попугая"
+					},
+					"response": []
+				}
+			],
+			"description": "GraphQL Mutation операции для изменения данных"
+		},
+		{
+			"name": "Introspection",
+			"item": [
+				{
+					"name": "Get Schema",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query IntrospectionQuery {\n  __schema {\n    queryType {\n      name\n    }\n    mutationType {\n      name\n    }\n    types {\n      name\n      kind\n      description\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/graphql",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Получить схему GraphQL API"
+					},
+					"response": []
+				}
+			],
+			"description": "GraphQL Introspection запросы для изучения схемы"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:4000",
+			"type": "string"
+		}
+	]
+}

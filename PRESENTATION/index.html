@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Концепции: SOAP vs REST vs GraphQL</title>
+
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/night.css">
+
+    <!-- Theme for code highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/custom.css">
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <img src="./assets/logo.svg" alt="Яндекс Практикум" class="practicum-logo">
+            <!-- Слайд 1: Титульный -->
+            <section>
+                <h1>API Концепции</h1>
+                <h2>SOAP vs REST vs GraphQL</h2>
+                <p>Практическое сравнение архитектурных стилей</p>
+                <aside class="notes">
+                    Добро пожаловать на вебинар по API концепциям. Сегодня мы разберем три основных подхода к построению
+                    API.
+                </aside>
+            </section>
+
+            <!-- Слайд 2: Что такое API? -->
+            <section>
+                <h2>Что такое API?</h2>
+                <p><strong>API (Application Programming Interface)</strong> - программный интерфейс приложения</p>
+                <ul>
+                    <li class="fragment">Позволяет приложениям взаимодействовать друг с другом</li>
+                    <li class="fragment">Определяет методы и форматы обмена данными</li>
+                    <li class="fragment">Скрывает внутреннюю реализацию</li>
+                    <li class="fragment">Обеспечивает стандартизированный доступ к функциональности</li>
+                </ul>
+                <aside class="notes">
+                    API - это контракт между клиентом и сервером. Клиент знает, как запросить данные, а сервер знает,
+                    как их предоставить.
+                </aside>
+            </section>
+
+            <!-- Слайд 3: Концепции различных API -->
+            <section>
+                <h2>Концепции различных API</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Стиль</th>
+                            <th>Протокол</th>
+                            <th>Типичное использование</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rest-row">
+                            <td><strong>REST</strong></td>
+                            <td>HTTP/HTTPS</td>
+                            <td>Веб-приложения, мобильные приложения</td>
+                        </tr>
+                        <tr class="soap-row">
+                            <td><strong>SOAP</strong></td>
+                            <td>HTTP, SMTP, TCP</td>
+                            <td>Enterprise системы, банки, платежи</td>
+                        </tr>
+                        <tr class="graphql-row">
+                            <td><strong>GraphQL</strong></td>
+                            <td>HTTP/HTTPS</td>
+                            <td>Сложные данные, BFF, мобильные приложения</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <aside class="notes">
+                    Каждый подход имеет свои особенности и оптимален для определенных сценариев использования.
+                </aside>
+            </section>
+
+            <!-- Слайд 4: REST API - Введение -->
+            <section>
+                <h2>REST API - Введение</h2>
+                <p><strong>REST (Representational State Transfer)</strong></p>
+                <ul>
+                    <li class="fragment">Архитектурный стиль для распределенных систем</li>
+                    <li class="fragment">Предложен Roy Fielding в 2000 году</li>
+                    <li class="fragment">Основан на принципах HTTP</li>
+                    <li class="fragment">Ресурсо-ориентированный подход</li>
+                    <li class="fragment">Stateless (без состояния)</li>
+                </ul>
+                <aside class="notes">
+                    REST не является протоколом, это архитектурный стиль. Правильнее говорить RESTful API.
+                </aside>
+            </section>
+
+            <!-- Слайд 5: Принципы RESTful API -->
+            <section>
+                <h2>Принципы RESTful API</h2>
+                <div class="rest-principles">
+                    <ul>
+                        <li class="fragment"><strong>Клиент-серверная архитектура</strong> - разделение ответственности
+                            между клиентом и сервером</li>
+                        <li class="fragment"><strong>Без состояния (Stateless)</strong> - каждый запрос независим и
+                            содержит всю необходимую информацию</li>
+                        <li class="fragment"><strong>Контекстно-независимые запросы</strong> - сервер не хранит контекст
+                            между запросами</li>
+                        <li class="fragment"><strong>Единообразие интерфейса</strong> - стандартные HTTP методы и
+                            соглашения</li>
+                        <li class="fragment"><strong>Ресурсы и идентификаторы ресурсов</strong> - URL как уникальные
+                            идентификаторы</li>
+                        <li class="fragment"><strong>Кешируемость</strong> - ответы могут кешироваться для повышения
+                            производительности</li>
+                        <li class="fragment"><strong>Нулевая точка входа (HATEOAS)</strong> - навигация через
+                            гиперссылки в ответах</li>
+                    </ul>
+                </div>
+                <aside class="notes">
+                    Эти 7 принципов делают REST API масштабируемым, простым в использовании и надежным. HATEOAS -
+                    Hypermedia as the Engine of Application State.
+                </aside>
+            </section>
+
+            <!-- Слайд 6: Методы в REST API -->
+            <section>
+                <h2>HTTP Методы в REST API</h2>
+                <pre><code class="plaintext" data-trim>
+GET     - Получение ресурса (безопасный, идемпотентный, кешируемый)
+POST    - Создание ресурса (не идемпотентный)
+PUT     - Полное обновление (идемпотентный)
+PATCH   - Частичное обновление (идемпотентный)
+DELETE  - Удаление ресурса (идемпотентный)
+                </code></pre>
+                <p class="fragment"><strong>Идемпотентность:</strong> повторные запросы дают тот же результат</p>
+                <div class="fragment">
+                    <p><strong>Примеры:</strong></p>
+                    <ul>
+                        <li>GET /api/users - получить всех пользователей (можно кешировать)</li>
+                        <li>POST /api/users - создать пользователя (каждый раз новый ID)</li>
+                        <li>DELETE /api/users/123 - удалить (повторный вызов вернет 404)</li>
+                    </ul>
+                </div>
+                <aside class="notes">
+                    Идемпотентность важна для надежности - можно безопасно повторять запросы при сбоях сети.
+                </aside>
+            </section>
+
+            <!-- Слайд 7: HTTP статус коды -->
+            <section class="compact">
+                <h2>HTTP Статус коды</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>Успешные (2xx):</h3>
+                        <ul>
+                            <li><code class="status-200">200 OK</code> - GET/PATCH/DELETE</li>
+                            <li><code class="status-201">201 Created</code> - POST</li>
+                            <li><code class="status-204">204 No Content</code> - Без тела</li>
+                        </ul>
+                        <h3>Ошибки клиента (4xx):</h3>
+                        <ul>
+                            <li><code class="status-400">400 Bad Request</code> - Невалидно</li>
+                            <li><code class="status-404">404 Not Found</code> - Не найден</li>
+                            <li><code class="status-409">409 Conflict</code> - Дубликат</li>
+                        </ul>
+                        <h3>Ошибки сервера (5xx):</h3>
+                        <ul>
+                            <li><code class="status-500">500 Internal Server Error</code></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Примеры из проекта:</h3>
+                        <pre><code class="typescript" data-trim>
+res.send(users);               // 200
+res.status(201).send(newUser); // 201
+
+new NotFoundError("...")       // 404
+new BadRequestError("...")     // 400
+new ConflictError("...")       // 409
+                        </code></pre>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Правильное использование HTTP кодов помогает клиентам понимать результат запроса без парсинга тела
+                    ответа.
+                </aside>
+            </section>
+
+            <!-- Слайд 8: Именование ресурсов -->
+            <section class="compact">
+                <h2>Как называть ресурсы?</h2>
+                <div class="best-practices">
+                    <div class="fragment">
+                        <h3>✅ Существительные во множественном числе</h3>
+                        <pre><code class="plaintext" data-trim>
+/users вместо /getUsers
+/parrots вместо /getAllParrots
+                        </code></pre>
+                    </div>
+                    <div class="fragment">
+                        <h3>✅ Иерархия связанных ресурсов</h3>
+                        <pre><code class="plaintext" data-trim>
+/users/:userId/parrots
+                        </code></pre>
+                    </div>
+                    <div class="fragment">
+                        <h3>✅ HTTP методы вместо глаголов</h3>
+                        <pre><code class="plaintext" data-trim>
+❌ /createUser    → ✅ POST /users
+❌ /deleteUser/:id → ✅ DELETE /users/:id
+                        </code></pre>
+                    </div>
+                    <div class="fragment">
+                        <h3>✅ Kebab-case для составных имен</h3>
+                        <pre><code class="plaintext" data-trim>
+/user-profiles вместо /userProfiles
+                        </code></pre>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Правильное именование делает API интуитивно понятным и легким в использовании.
+                </aside>
+            </section>
+
+            <!-- Слайд 9: Версионирование API -->
+            <section class="compact">
+                <h2>Версионирование API</h2>
+                <div class="two-columns">
+                    <div>
+                        <div class="fragment">
+                            <h3>1. URL Prefix (популярный)</h3>
+                            <pre><code class="plaintext" data-trim>
+/api/v1/users
+/api/v2/users
+                            </code></pre>
+                            <p>✅ Явно и просто</p>
+                        </div>
+                        <div class="fragment">
+                            <h3>2. Header</h3>
+                            <pre><code class="plaintext" data-trim>
+Accept: application/vnd.myapi.v1+json
+                            </code></pre>
+                            <p>✅ Чистые URL</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="fragment">
+                            <h3>3. Query Parameter</h3>
+                            <pre><code class="plaintext" data-trim>
+/api/users?version=1
+                            </code></pre>
+                            <p>⚠️ Редко используется</p>
+                        </div>
+                        <div class="fragment">
+                            <h3>Наш проект:</h3>
+                            <pre><code class="typescript" data-trim>
+app.use("/api", router);
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Версионирование критично для поддержки обратной совместимости при изменении API.
+                </aside>
+            </section>
+
+            <!-- Слайд 10: Ограничение объема данных -->
+            <section class="compact">
+                <h2>Ограничение объема данных</h2>
+                <div class="two-columns">
+                    <div>
+                        <div class="fragment">
+                            <h3>Pagination:</h3>
+                            <pre><code class="plaintext" data-trim>
+GET /api/users?page=2&limit=20
+                            </code></pre>
+                        </div>
+                        <div class="fragment">
+                            <h3>Filtering:</h3>
+                            <pre><code class="plaintext" data-trim>
+GET /api/parrots?species=Macaw
+                            </code></pre>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="fragment">
+                            <h3>Field Selection:</h3>
+                            <pre><code class="plaintext" data-trim>
+GET /api/users?fields=name,location
+                            </code></pre>
+                        </div>
+                        <div class="fragment">
+                            <h3>Sorting:</h3>
+                            <pre><code class="plaintext" data-trim>
+GET /api/users?sort=createdAt:desc
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="fragment">
+                    <p><strong>Проблема overfetching:</strong> REST возвращает ВСЕ поля → GraphQL решает это</p>
+                </div>
+                <aside class="notes">
+                    Эти техники помогают оптимизировать производительность и снизить нагрузку на сеть.
+                </aside>
+            </section>
+
+            <!-- Слайд 11: SOAP API - Детали -->
+            <section>
+                <h2>SOAP API - Детали</h2>
+                <p><strong>SOAP (Simple Object Access Protocol)</strong></p>
+                <ul>
+                    <li class="fragment">Протокол обмена структурированными сообщениями</li>
+                    <li class="fragment">Основан на XML</li>
+                    <li class="fragment">Строгий контракт через WSDL</li>
+                    <li class="fragment">Поддержка WS-* стандартов (безопасность, транзакции)</li>
+                    <li class="fragment">Независим от транспорта (HTTP, SMTP, TCP)</li>
+                </ul>
+                <aside class="notes">
+                    SOAP более формален и строг, чем REST. Идеален для enterprise интеграций.
+                </aside>
+            </section>
+
+            <!-- Слайд 12: SOAP WSDL компоненты -->
+            <section>
+                <h2>WSDL Компоненты</h2>
+                <p><strong>WSDL (Web Services Description Language)</strong> - XML документ, описывающий сервис</p>
+                <div class="two-columns">
+                    <div>
+                        <h3>Основные элементы:</h3>
+                        <ul>
+                            <li class="fragment"><strong>Types</strong> - типы данных (XSD схема)</li>
+                            <li class="fragment"><strong>Messages</strong> - структура сообщений</li>
+                            <li class="fragment"><strong>PortType</strong> - операции (интерфейс)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li class="fragment"><strong>Binding</strong> - протокол и формат</li>
+                            <li class="fragment"><strong>Service</strong> - endpoint адреса</li>
+                        </ul>
+                        <p class="fragment"><strong>WSDL позволяет:</strong></p>
+                        <ul class="fragment">
+                            <li>Автогенерацию клиентов</li>
+                            <li>Валидацию запросов</li>
+                            <li>Документацию API</li>
+                        </ul>
+                    </div>
+                </div>
+                <aside class="notes">
+                    WSDL - это контракт, который читают машины. Клиенты могут автоматически генерироваться из WSDL.
+                </aside>
+            </section>
+
+            <!-- Слайд 13: SOAP операции -->
+            <section>
+                <h2>SOAP Операции (наш демо-проект)</h2>
+                <pre><code class="typescript" data-trim data-line-numbers="|5-8|10-16|18-25">
+// Операции для пользователей
+export const ParrotsServiceImpl = {
+  ParrotsService: {
+    ParrotsServicePort: {
+      GetAllUsers: async function () {
+        const users = await User.find({}).populate("parrots");
+        return { users: userList };
+      },
+
+      GetUserById: async function (args: { id: string }) {
+        const user = await User.findById(args.id).populate("parrots");
+        if (!user) {
+          throw new Error("User not found");
+        }
+        return { user: { id: user._id.toString(), name: user.name, ... } };
+      },
+
+      CreateUser: async function (args: { name, location, ... }) {
+        const newUser = await User.create({
+          name: args.name,
+          location: args.location,
+          ...
+        });
+        return { user: newUser };
+      },
+    }
+  }
+};
+                </code></pre>
+                <p class="fragment">Операции: <code>GetAllUsers</code>, <code>GetUserById</code>,
+                    <code>CreateUser</code>
+                <aside class="notes">
+                    Структура сервиса строго соответствует WSDL описанию. Каждая операция - это метод объекта.
+                </aside>
+            </section>
+
+            <!-- Слайд 14: SOAP пример запроса/ответа -->
+            <section>
+                <h2>SOAP Запрос/Ответ</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>Запрос (CreateUser):</h3>
+                        <pre><code class="xml" data-trim>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;SOAP-ENV:Envelope
+  xmlns:SOAP-ENV="..."
+  xmlns:tns="..."&gt;
+  &lt;SOAP-ENV:Body&gt;
+    &lt;tns:CreateUser&gt;
+      &lt;name&gt;John Parrot&lt;/name&gt;
+      &lt;location&gt;Tropical Island&lt;/location&gt;
+    &lt;/tns:CreateUser&gt;
+  &lt;/SOAP-ENV:Body&gt;
+&lt;/SOAP-ENV:Envelope&gt;
+                        </code></pre>
+                    </div>
+                    <div>
+                        <h3>Ответ:</h3>
+                        <pre><code class="xml" data-trim>
+&lt;SOAP-ENV:Envelope&gt;
+  &lt;SOAP-ENV:Body&gt;
+    &lt;tns:CreateUserResponse&gt;
+      &lt;user&gt;
+        &lt;id&gt;507f...439011&lt;/id&gt;
+        &lt;name&gt;John Parrot&lt;/name&gt;
+        &lt;location&gt;Tropical Island&lt;/location&gt;
+      &lt;/user&gt;
+    &lt;/tns:CreateUserResponse&gt;
+  &lt;/SOAP-ENV:Body&gt;
+&lt;/SOAP-ENV:Envelope&gt;
+                        </code></pre>
+                    </div>
+                </div>
+                <div class="fragment">
+                    <h3>SOAP Fault (ошибка):</h3>
+                    <pre><code class="xml" data-trim>
+&lt;SOAP-ENV:Fault&gt;
+  &lt;Code&gt;&lt;Value&gt;soap:Client&lt;/Value&gt;&lt;/Code&gt;
+  &lt;Reason&gt;&lt;Text&gt;User not found&lt;/Text&gt;&lt;/Reason&gt;
+&lt;/SOAP-ENV:Fault&gt;
+                    </code></pre>
+                </div>
+                <aside class="notes">
+                    SOAP использует XML envelope для всех сообщений. Это добавляет overhead, но обеспечивает строгую
+                    структуру.
+                </aside>
+            </section>
+
+            <!-- Слайд 15: GraphQL - Введение -->
+            <section>
+                <h2>GraphQL - Введение</h2>
+                <p><strong>GraphQL</strong> - язык запросов для API, разработанный Facebook</p>
+                <ul>
+                    <li class="fragment">Клиент запрашивает ТОЛЬКО нужные данные</li>
+                    <li class="fragment">Один endpoint для всех операций</li>
+                    <li class="fragment">Сильная типизация через схему</li>
+                    <li class="fragment">Introspection - самодокументирование</li>
+                    <li class="fragment">Нет overfetching/underfetching</li>
+                </ul>
+                <aside class="notes">
+                    GraphQL решает проблемы REST: overfetching, underfetching, множественные запросы.
+                </aside>
+            </section>
+
+            <!-- Слайд 16: GraphQL Schema -->
+            <section>
+                <h2>GraphQL Schema (наш демо-проект)</h2>
+                <pre><code class="graphql" data-trim data-line-numbers="|2-10|12-19|21-27|29-35">
+# Типы данных
+type User {
+  id: ID!
+  name: String!
+  profilePic: String
+  location: String
+  parrots: [Parrot!]    # Связь один-ко-многим
+  createdAt: String
+  updatedAt: String
+}
+
+type Parrot {
+  id: ID!
+  name: String!
+  species: String!
+  age: Int!
+  favoriteToys: [String!]!
+  owner: User!          # Связь многие-к-одному
+}
+
+# Input типы для мутаций
+input CreateUserInput {
+  name: String!
+  location: String
+  favBirdQuote: String
+}
+
+# Queries (чтение)
+type Query {
+  users: [User!]!
+  user(id: ID!): User
+  parrots: [Parrot!]!
+  parrot(id: ID!): Parrot
+}
+
+# Mutations (изменение)
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  deleteUser(id: ID!): Boolean!
+}
+                </code></pre>
+                <aside class="notes">
+                    Схема - это контракт между клиентом и сервером. Восклицательный знак означает обязательное поле.
+                </aside>
+            </section>
+
+            <!-- Слайд 17: GraphQL Resolvers -->
+            <section>
+                <h2>GraphQL Resolvers</h2>
+                <p><strong>Resolver</strong> - функция, которая возвращает данные для поля</p>
+                <pre><code class="typescript" data-trim data-line-numbers="|2-5|7-15|18-20">
+export const resolvers = {
+  Query: {
+    users: async () => await User.find({}),
+    user: async (_, { id }) => await User.findById(id),
+  },
+
+  Mutation: {
+    createUser: async (_, { input }) => {
+      const newUser = await User.create(input);
+      return newUser;
+    },
+    deleteUser: async (_, { id }) => {
+      await User.findByIdAndDelete(id);
+      return true;
+    },
+  },
+
+  // Resolvers для связанных полей
+  User: {
+    parrots: async (parent) => await Parrot.find({ owner: parent._id }),
+  },
+  Parrot: {
+    owner: async (parent) => await User.findById(parent.owner),
+  },
+};
+                </code></pre>
+                <aside class="notes">
+                    Resolvers выполняются только для запрошенных полей. Это обеспечивает эффективность.
+                </aside>
+            </section>
+
+            <!-- Слайд 18: GraphQL запросы -->
+            <section>
+                <h2>GraphQL Запросы</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>Простой query:</h3>
+                        <pre><code class="graphql" data-trim>
+query {
+  users {
+    id
+    name
+  }
+}
+                        </code></pre>
+                        <h3>Query с вложенными данными:</h3>
+                        <pre><code class="graphql" data-trim>
+query {
+  user(id: "123") {
+    name
+    parrots {
+      name
+      species
+    }
+  }
+}
+                        </code></pre>
+                    </div>
+                    <div>
+                        <h3>Query с переменными:</h3>
+                        <pre><code class="graphql" data-trim>
+query GetUser($id: ID!) {
+  user(id: $id) {
+    name
+    location
+  }
+}
+
+# Variables:
+{ "id": "123" }
+                        </code></pre>
+                        <h3>Mutation:</h3>
+                        <pre><code class="graphql" data-trim>
+mutation {
+  createUser(input: {
+    name: "Max"
+    location: "Berlin"
+  }) {
+    id
+    name
+  }
+}
+                        </code></pre>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Гибкость GraphQL позволяет клиенту получить ровно те данные, которые нужны.
+                </aside>
+            </section>
+
+            <!-- Слайд 19: GraphQL преимущества -->
+            <section>
+                <h2>Преимущества GraphQL</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>Точная выборка полей</h3>
+                        <p class="fragment">Клиент запрашивает только нужные поля - нет overfetching</p>
+                        <h3>Один endpoint</h3>
+                        <p class="fragment">POST /graphql для всех операций</p>
+                        <h3>Strongly typed</h3>
+                        <p class="fragment">Схема обеспечивает типобезопасность</p>
+                    </div>
+                    <div>
+                        <h3>Apollo Studio Explorer</h3>
+                        <p class="fragment">Интерактивная документация и тестирование</p>
+                        <h3>Нет версионирования</h3>
+                        <p class="fragment">Эволюция схемы без breaking changes</p>
+                        <h3>Batching запросов</h3>
+                        <p class="fragment">Множественные запросы в одном HTTP вызове</p>
+                    </div>
+                </div>
+                <aside class="notes">
+                    GraphQL особенно хорош для мобильных приложений с ограниченным каналом связи.
+                </aside>
+            </section>
+
+            <!-- Слайд 20: Сравнительная таблица -->
+            <section>
+                <h2>REST vs SOAP vs GraphQL</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Аспект</th>
+                            <th class="rest-col">REST</th>
+                            <th class="soap-col">SOAP</th>
+                            <th class="graphql-col">GraphQL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Формат данных</td>
+                            <td>JSON</td>
+                            <td>XML</td>
+                            <td>JSON</td>
+                        </tr>
+                        <tr>
+                            <td>HTTP методы</td>
+                            <td>GET, POST, PUT, PATCH, DELETE</td>
+                            <td>POST только</td>
+                            <td>POST только</td>
+                        </tr>
+                        <tr>
+                            <td>Endpoints</td>
+                            <td>Множественные</td>
+                            <td>Один (+ WSDL)</td>
+                            <td>Один</td>
+                        </tr>
+                        <tr>
+                            <td>Типизация</td>
+                            <td>Нет (требует документации)</td>
+                            <td>Строгая (WSDL/XSD)</td>
+                            <td>Строгая (Schema)</td>
+                        </tr>
+                        <tr>
+                            <td>Overfetching</td>
+                            <td>Да</td>
+                            <td>Да</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td>Кеширование</td>
+                            <td>Встроенное (HTTP)</td>
+                            <td>Ручное</td>
+                            <td>Сложное</td>
+                        </tr>
+                        <tr>
+                            <td>Сложность</td>
+                            <td>Простая</td>
+                            <td>Высокая</td>
+                            <td>Средняя</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <aside class="notes">
+                    Каждый подход имеет свои сильные стороны. Выбор зависит от требований проекта.
+                </aside>
+            </section>
+
+            <!-- Слайд 21: Практическое сравнение -->
+            <section>
+                <h2>Практическое сравнение</h2>
+                <p><strong>Задача:</strong> Получить пользователя с его попугаями</p>
+                <div class="fragment">
+                    <h3>REST (2 запроса):</h3>
+                    <pre><code class="bash" data-trim>
+GET /api/users/123
+GET /api/users/123/parrots
+                    </code></pre>
+                </div>
+                <div class="fragment">
+                    <h3>SOAP (1 XML запрос):</h3>
+                    <pre><code class="xml" data-trim>
+&lt;tns:GetUserById&gt;&lt;id&gt;123&lt;/id&gt;&lt;/tns:GetUserById&gt;
+// Возвращает пользователя со всеми полями
+                    </code></pre>
+                </div>
+                <div class="fragment">
+                    <h3>GraphQL (1 гибкий запрос):</h3>
+                    <pre><code class="graphql" data-trim>
+query {
+  user(id: "123") {
+    name
+    parrots { name species }
+  }
+}
+                    </code></pre>
+                </div>
+                <aside class="notes">
+                    GraphQL дает максимальную гибкость с минимальным количеством запросов.
+                </aside>
+            </section>
+
+            <!-- Слайд 22: Размер сообщений -->
+            <section>
+                <h2>Размер сообщений</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>REST (JSON):</h3>
+                        <pre><code class="json" data-trim>
+{
+  "id": "123",
+  "name": "John",
+  "location": "Island"
+}
+                        </code></pre>
+                        <p>~80 байт</p>
+                    </div>
+                    <div>
+                        <h3>SOAP (XML):</h3>
+                        <pre><code class="xml" data-trim>
+&lt;SOAP-ENV:Envelope ...&gt;
+  &lt;SOAP-ENV:Body&gt;
+    &lt;user&gt;
+      &lt;id&gt;123&lt;/id&gt;
+      &lt;name&gt;John&lt;/name&gt;
+      &lt;location&gt;Island&lt;/location&gt;
+    &lt;/user&gt;
+  &lt;/SOAP-ENV:Body&gt;
+&lt;/SOAP-ENV:Envelope&gt;
+                        </code></pre>
+                        <p>~250 байт (XML overhead)</p>
+                    </div>
+                </div>
+                <div class="fragment">
+                    <h3>GraphQL (JSON):</h3>
+                    <pre><code class="json" data-trim>
+{ "data": { "user": { "name": "John", "location": "Island" } } }
+                    </code></pre>
+                    <p>~65 байт (только запрошенные поля!)</p>
+                </div>
+                <aside class="notes">
+                    GraphQL может быть самым эффективным при правильном использовании выборки полей.
+                </aside>
+            </section>
+
+            <!-- Слайд 23: Обработка ошибок -->
+            <section>
+                <h2>Обработка ошибок</h2>
+                <div class="fragment">
+                    <h3>REST - HTTP статус коды:</h3>
+                    <pre><code class="json" data-trim>
+HTTP/1.1 404 Not Found
+{ "error": "User not found", "code": "NOT_FOUND" }
+                    </code></pre>
+                </div>
+                <div class="fragment">
+                    <h3>SOAP - SOAP Fault:</h3>
+                    <pre><code class="xml" data-trim>
+&lt;SOAP-ENV:Fault&gt;
+  &lt;Code&gt;&lt;Value&gt;soap:Client&lt;/Value&gt;&lt;/Code&gt;
+  &lt;Reason&gt;&lt;Text&gt;User not found&lt;/Text&gt;&lt;/Reason&gt;
+&lt;/SOAP-ENV:Fault&gt;
+                    </code></pre>
+                </div>
+                <div class="fragment">
+                    <h3>GraphQL - errors array:</h3>
+                    <pre><code class="json" data-trim>
+HTTP/1.1 200 OK
+{
+  "errors": [{
+    "message": "User not found",
+    "extensions": { "code": "NOT_FOUND" }
+  }],
+  "data": { "user": null }
+}
+                    </code></pre>
+                </div>
+                <aside class="notes">
+                    GraphQL всегда возвращает 200 OK, ошибки в теле ответа. REST использует HTTP коды.
+                </aside>
+            </section>
+
+            <!-- Слайд 24: Use Cases -->
+            <section>
+                <h2>Когда что использовать?</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3 class="rest-color">REST - Лучше для:</h3>
+                        <ul>
+                            <li class="fragment">Простые CRUD операции</li>
+                            <li class="fragment">Быстрая разработка</li>
+                            <li class="fragment">Кеширование HTTP</li>
+                            <li class="fragment">Публичные API</li>
+                            <li class="fragment">Микросервисы</li>
+                        </ul>
+                        <h3 class="soap-color">SOAP - Лучше для:</h3>
+                        <ul>
+                            <li class="fragment">Enterprise интеграции</li>
+                            <li class="fragment">Банковские системы</li>
+                            <li class="fragment">Строгие контракты</li>
+                            <li class="fragment">WS-Security требования</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="graphql-color">GraphQL - Лучше для:</h3>
+                        <ul>
+                            <li class="fragment">Сложные связанные данные</li>
+                            <li class="fragment">Мобильные приложения</li>
+                            <li class="fragment">Backend for Frontend (BFF)</li>
+                            <li class="fragment">Быстрая эволюция API</li>
+                            <li class="fragment">Множественные клиенты с разными требованиями</li>
+                        </ul>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Нет универсального решения - выбирайте инструмент под задачу.
+                </aside>
+            </section>
+
+            <!-- Слайд 25: Демо проекта -->
+            <section class="compact">
+                <h2>Наш демо-проект</h2>
+                <div class="two-columns">
+                    <div>
+                        <div class="fragment">
+                            <h3 class="rest-color">REST API</h3>
+                            <p><a href="http://localhost:3005" target="_blank">localhost:3005</a></p>
+                            <p><small>БД: <code>parrots</code></small></p>
+                        </div>
+                        <div class="fragment">
+                            <h3 class="soap-color">SOAP API</h3>
+                            <p><a href="http://localhost:3006/client.html"
+                                    target="_blank">localhost:3006/client.html</a></p>
+                            <p><a href="http://localhost:3006/wsdl" target="_blank">localhost:3006/wsdl</a></p>
+                            <p><small>БД: <code>soap_parrots</code></small></p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="fragment">
+                            <h3 class="graphql-color">GraphQL API</h3>
+                            <p><a href="http://localhost:3007/graphql" target="_blank">localhost:3007/graphql</a></p>
+                            <p><small>БД: <code>parrots-graphql</code></small></p>
+                        </div>
+                        <div class="fragment">
+                            <h3>Запуск:</h3>
+                            <pre><code class="bash" data-trim>
+cd REST && npm run dev
+cd SOAP && npm run dev
+cd GraphQL && npm run dev
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Все три API доступны локально. Можно переключаться между ними и сравнивать подходы.
+                </aside>
+            </section>
+
+            <!-- Слайд 26: Практика REST API -->
+            <section class="compact">
+                <h2>Практика: REST API маршруты</h2>
+                <div class="fragment">
+                    <h3>1. GET /api/users - Получить всех</h3>
+                    <pre><code class="typescript" data-trim>
+export const getAllUsers = async (req, res) => {
+  const users = await User.find({}).populate("parrots");
+  res.send(users); // 200 OK
+};
+                    </code></pre>
+                </div>
+                <div class="fragment">
+                    <h3>2. GET /api/users/:id - Получить по ID</h3>
+                    <pre><code class="typescript" data-trim>
+export const getUserById = async (req, res) => {
+  const { userId } = req.params;
+  const user = await User.findById(userId)
+    .populate("parrots")
+    .orFail(() => new NotFoundError("Не найден"));
+  res.send(user); // 200 OK
+};
+                    </code></pre>
+                </div>
+                <div class="fragment">
+                    <h3>3. POST /api/users - Создать</h3>
+                    <pre><code class="typescript" data-trim>
+export const createUser = async (req, res) => {
+  const { name, location, favBirdQuote } = req.body;
+  const newUser = await User.create({ name, location, favBirdQuote });
+  return res.status(201).send(newUser); // 201 Created
+};
+                    </code></pre>
+                </div>
+                <aside class="notes">
+                    Это базовые операции REST API. Контроллеры обрабатывают запросы, модели работают с БД.
+                </aside>
+            </section>
+
+            <!-- Слайд 27: Заключение -->
+            <section>
+                <h2>Заключение</h2>
+                <div class="two-columns">
+                    <div>
+                        <h3>Что мы узнали:</h3>
+                        <ul>
+                            <li class="fragment">REST - простота и гибкость</li>
+                            <li class="fragment">SOAP - строгость и надежность</li>
+                            <li class="fragment">GraphQL - эффективность и типобезопасность</li>
+                        </ul>
+                        <h3 class="fragment">Ключевые выводы:</h3>
+                        <ul>
+                            <li class="fragment">Нет универсального решения</li>
+                            <li class="fragment">Выбирайте под задачу</li>
+                            <li class="fragment">Учитывайте команду и экосистему</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="fragment">Ресурсы проекта:</h3>
+                        <ul>
+                            <li class="fragment"><a href="http://localhost:3005" target="_blank">REST Demo</a></li>
+                            <li class="fragment"><a href="http://localhost:3006/client.html" target="_blank">SOAP
+                                    Demo</a></li>
+                            <li class="fragment"><a href="http://localhost:3007/graphql" target="_blank">GraphQL
+                                    Demo</a></li>
+                        </ul>
+                        <h3 class="fragment">Документация:</h3>
+                        <ul>
+                            <li class="fragment">WSDL Guide</li>
+                            <li class="fragment">Apollo Server Guide</li>
+                            <li class="fragment">Postman Collections</li>
+                        </ul>
+                    </div>
+                </div>
+                <h2 class="fragment" style="margin-top: 50px;">Вопросы?</h2>
+                <aside class="notes">
+                    Спасибо за внимание! Готов ответить на вопросы.
+                </aside>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            center: false,
+            width: 1280,
+            height: 720,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0,
+            plugins: [RevealHighlight, RevealNotes],
+            highlight: {
+                highlightOnLoad: true
+            }
+        });
+    </script>
+</body>
+
+</html>

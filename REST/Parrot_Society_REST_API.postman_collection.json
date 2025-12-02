@@ -1,0 +1,342 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Parrot Society REST API",
+		"description": "REST API коллекция для управления пользователями и попугаями в Parrot Friendship Society",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3005/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"users"
+							]
+						},
+						"description": "Получить список всех пользователей"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3005/users/:userId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"users",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "673cc7d40363fee58eca015d",
+									"description": "ID пользователя"
+								}
+							]
+						},
+						"description": "Получить данные конкретного пользователя по ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Иван Попугаев\",\n  \"location\": \"Москва\",\n  \"favBirdQuote\": \"Попугаи - это счастье с перьями!\",\n  \"profilePic\": \"/profile-images/mary-dark.png\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3005/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"users"
+							]
+						},
+						"description": "Создать нового пользователя"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"location\": \"Санкт-Петербург\",\n  \"favBirdQuote\": \"Попугаи - лучшие друзья!\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3005/users/:userId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"users",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "673cc7d40363fee58eca015d",
+									"description": "ID пользователя"
+								}
+							]
+						},
+						"description": "Обновить данные пользователя"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3005/users/:userId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"users",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "673cc7d40363fee58eca015d",
+									"description": "ID пользователя"
+								}
+							]
+						},
+						"description": "Удалить пользователя"
+					},
+					"response": []
+				}
+			],
+			"description": "Эндпоинты для работы с пользователями"
+		},
+		{
+			"name": "Parrots",
+			"item": [
+				{
+					"name": "Get All Parrots",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3005/parrots",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"parrots"
+							]
+						},
+						"description": "Получить список всех попугаев"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Parrots by User ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3005/users/:userId/parrots",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"users",
+								":userId",
+								"parrots"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "673cc7d40363fee58eca015d",
+									"description": "ID владельца"
+								}
+							]
+						},
+						"description": "Получить всех попугаев конкретного пользователя"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Parrot by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3005/parrots/:parrotId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"parrots",
+								":parrotId"
+							],
+							"variable": [
+								{
+									"key": "parrotId",
+									"value": "673cc7d40363fee58eca015e",
+									"description": "ID попугая"
+								}
+							]
+						},
+						"description": "Получить данные конкретного попугая"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Parrot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Кеша\",\n  \"species\": \"Волнистый попугай\",\n  \"age\": 3,\n  \"favoriteToys\": [\"зеркало\", \"колокольчик\", \"качели\"],\n  \"owner\": \"673cc7d40363fee58eca015d\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3005/parrots",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"parrots"
+							]
+						},
+						"description": "Создать нового попугая"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Parrot",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"age\": 4,\n  \"favoriteToys\": [\"зеркало\", \"колокольчик\", \"качели\", \"мячик\"]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3005/parrots/:parrotId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"parrots",
+								":parrotId"
+							],
+							"variable": [
+								{
+									"key": "parrotId",
+									"value": "673cc7d40363fee58eca015e",
+									"description": "ID попугая"
+								}
+							]
+						},
+						"description": "Обновить данные попугая"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Parrot",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3005/parrots/:parrotId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"parrots",
+								":parrotId"
+							],
+							"variable": [
+								{
+									"key": "parrotId",
+									"value": "673cc7d40363fee58eca015e",
+									"description": "ID попугая"
+								}
+							]
+						},
+						"description": "Удалить попугая"
+					},
+					"response": []
+				}
+			],
+			"description": "Эндпоинты для работы с попугаями"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3005",
+			"type": "string"
+		}
+	]
+}

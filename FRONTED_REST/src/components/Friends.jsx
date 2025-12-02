@@ -12,7 +12,7 @@ function Friends() {
   useEffect(() => {
     if (isFetched) return;
 
-    axios.get('http://localhost:3005/users')
+    axios.get('http://localhost:4000/api/users')
       .then(res => {
         setFriends(res.data);
         console.log(friends);

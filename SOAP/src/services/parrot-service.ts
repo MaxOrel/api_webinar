@@ -9,16 +9,17 @@ export const ParrotsServiceImpl = {
       GetAllUsers: async function () {
         try {
           const users = await User.find({}).populate("parrots");
+          const userList = users.map((u: any) => ({
+            id: u._id.toString(),
+            name: u.name,
+            profilePic: u.profilePic || "",
+            location: u.location || "",
+            favBirdQuote: u.favBirdQuote || "",
+            createdAt: u.createdAt?.toString() || "",
+            updatedAt: u.updatedAt?.toString() || "",
+          }));
           return {
-            users: users.map((u) => ({
-              id: u._id.toString(),
-              name: u.name,
-              profilePic: u.profilePic || "",
-              location: u.location || "",
-              favBirdQuote: u.favBirdQuote || "",
-              createdAt: u.createdAt?.toString() || "",
-              updatedAt: u.updatedAt?.toString() || "",
-            })),
+            users: userList,
           };
         } catch (error) {
           throw {
@@ -148,17 +149,18 @@ export const ParrotsServiceImpl = {
       GetAllParrots: async function () {
         try {
           const parrots = await Parrot.find({}).populate("owner");
+          const parrotList = parrots.map((p: any) => ({
+            id: p._id.toString(),
+            name: p.name,
+            species: p.species,
+            age: p.age,
+            favoriteToys: { item: p.favoriteToys },
+            owner: p.owner.toString(),
+            createdAt: p.createdAt?.toString() || "",
+            updatedAt: p.updatedAt?.toString() || "",
+          }));
           return {
-            parrots: parrots.map((p) => ({
-              id: p._id.toString(),
-              name: p.name,
-              species: p.species,
-              age: p.age,
-              favoriteToys: { item: p.favoriteToys },
-              owner: p.owner.toString(),
-              createdAt: p.createdAt?.toString() || "",
-              updatedAt: p.updatedAt?.toString() || "",
-            })),
+            parrots: parrotList,
           };
         } catch (error) {
           throw {
@@ -215,17 +217,18 @@ export const ParrotsServiceImpl = {
           const parrots = await Parrot.find({ owner: args.userId }).populate(
             "owner"
           );
+          const parrotList = parrots.map((p: any) => ({
+            id: p._id.toString(),
+            name: p.name,
+            species: p.species,
+            age: p.age,
+            favoriteToys: { item: p.favoriteToys },
+            owner: p.owner.toString(),
+            createdAt: p.createdAt?.toString() || "",
+            updatedAt: p.updatedAt?.toString() || "",
+          }));
           return {
-            parrots: parrots.map((p) => ({
-              id: p._id.toString(),
-              name: p.name,
-              species: p.species,
-              age: p.age,
-              favoriteToys: { item: p.favoriteToys },
-              owner: p.owner.toString(),
-              createdAt: p.createdAt?.toString() || "",
-              updatedAt: p.updatedAt?.toString() || "",
-            })),
+            parrots: parrotList,
           };
         } catch (error) {
           throw {

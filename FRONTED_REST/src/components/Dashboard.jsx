@@ -17,8 +17,8 @@ function Dashboard() {
   const loadStats = async () => {
     try {
       const [usersResponse, parrotsResponse] = await Promise.all([
-        axios.get('http://localhost:3005/users'),
-        axios.get('http://localhost:3005/parrots')
+        axios.get('http://localhost:4000/api/users'),
+        axios.get('http://localhost:4000/api/parrots')
       ]);
 
       setStats({

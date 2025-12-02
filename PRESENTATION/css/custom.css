@@ -1,0 +1,494 @@
+/* Custom styles for API Presentation */
+
+/* Yandex Practicum Color Palette */
+:root {
+    /* API Type Colors */
+    --rest-color: #1c9c75;
+    /* success green */
+    --soap-color: #ffb72c;
+    /* warning yellow */
+    --graphql-color: #e67046;
+    /* notice orange */
+
+    /* Accent Colors */
+    --color-accent-main: #357de1;
+    --color-accent-critical: #e36563;
+    --color-accent-success: #1c9c75;
+    --color-accent-warning: #ffb72c;
+    --color-accent-notice: #e67046;
+
+    /* Background Colors */
+    --bg-dark: #202124;
+    --bg-alternate: #1b1b1e;
+    --bg-glassy-a: rgba(255, 255, 255, .06);
+    --bg-glassy-b: rgba(255, 255, 255, .12);
+    --bg-glassy-c: rgba(255, 255, 255, .25);
+    --bg-highlighted: #404959;
+    --bg-stroke: #2e2e2e;
+
+    /* Code Background */
+    --code-bg: #1b1b1e;
+
+    /* Content Colors */
+    --content-primary: #f7f7f7;
+    --content-secondary: rgba(255, 255, 255, .5);
+    --content-tertiary: rgba(255, 255, 255, .25);
+}
+
+/* Enhanced code blocks */
+.reveal pre {
+    width: 100%;
+    margin: 15px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.reveal pre code {
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.45em;
+    line-height: 1.3;
+    max-height: 500px;
+    background: var(--code-bg);
+    overflow: auto;
+}
+
+/* Comparison table styles */
+.comparison-table {
+    width: 100%;
+    font-size: 0.6em;
+    border-collapse: collapse;
+    margin: 15px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.comparison-table thead {
+    background: linear-gradient(135deg, var(--color-accent-main) 0%, var(--color-accent-notice) 100%);
+}
+
+.comparison-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+    color: white;
+}
+
+.comparison-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transition: background 0.3s ease;
+}
+
+/* Color-coded rows */
+.rest-row {
+    border-left: 4px solid var(--rest-color);
+}
+
+.soap-row {
+    border-left: 4px solid var(--soap-color);
+}
+
+.graphql-row {
+    border-left: 4px solid var(--graphql-color);
+}
+
+/* Color-coded columns */
+.rest-col {
+    background: rgba(28, 156, 117, 0.1);
+}
+
+.soap-col {
+    background: rgba(255, 183, 44, 0.1);
+}
+
+.graphql-col {
+    background: rgba(230, 112, 70, 0.1);
+}
+
+/* Status code colors */
+.status-200 {
+    color: var(--rest-color);
+    background: rgba(28, 156, 117, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-201 {
+    color: #8bc34a;
+    background: rgba(139, 195, 74, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-204 {
+    color: #cddc39;
+    background: rgba(205, 220, 57, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-400 {
+    color: var(--soap-color);
+    background: rgba(255, 183, 44, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-404 {
+    color: #ff5722;
+    background: rgba(255, 87, 34, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-409 {
+    color: var(--color-accent-critical);
+    background: rgba(227, 101, 99, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-500 {
+    color: var(--color-accent-critical);
+    background: rgba(227, 101, 99, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Two-column layout */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    text-align: left;
+    font-size: 0.85em;
+}
+
+.two-columns h3 {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+    color: var(--color-accent-main);
+}
+
+.two-columns ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.two-columns li {
+    margin-bottom: 6px;
+}
+
+/* Best practices section */
+.best-practices {
+    text-align: left;
+    font-size: 0.85em;
+}
+
+.best-practices h3 {
+    font-size: 0.85em;
+    margin: 15px 0 8px 0;
+    color: var(--color-accent-main);
+}
+
+.best-practices pre {
+    margin: 8px 0;
+}
+
+/* Color coding for different API types */
+.rest-color {
+    color: var(--rest-color);
+}
+
+.soap-color {
+    color: var(--soap-color);
+}
+
+.graphql-color {
+    color: var(--graphql-color);
+}
+
+/* Demo links section */
+.demo-links {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.demo-links>div {
+    padding: 20px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid;
+}
+
+.demo-links>div:nth-child(1) {
+    border-left-color: var(--rest-color);
+}
+
+.demo-links>div:nth-child(2) {
+    border-left-color: var(--soap-color);
+}
+
+.demo-links>div:nth-child(3) {
+    border-left-color: var(--graphql-color);
+}
+
+.demo-links h3 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+.demo-links a {
+    color: var(--color-accent-main);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-bottom 0.3s ease;
+}
+
+.demo-links a:hover {
+    border-bottom: 1px solid var(--color-accent-main);
+}
+
+.demo-links p {
+    margin: 10px 0;
+}
+
+.demo-links code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Enhanced list styles */
+.reveal ul {
+    margin: 15px 0;
+}
+
+.reveal li {
+    margin: 8px 0;
+    font-size: 0.9em;
+}
+
+/* Fragment animations */
+.reveal .fragment.highlight-current-blue {
+    opacity: 1;
+    visibility: inherit;
+}
+
+.reveal .fragment.highlight-current-blue.current-fragment {
+    color: var(--color-accent-main);
+    font-weight: bold;
+}
+
+/* Code inline */
+.reveal code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.reveal pre code {
+    background: var(--code-bg);
+}
+
+/* Enhanced headings */
+.reveal h1 {
+    font-size: 2.2em;
+    text-transform: none;
+    margin-bottom: 25px;
+    background: var(--color-accent-notice);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.reveal h2 {
+    font-size: 1.5em;
+    text-transform: none;
+    margin-bottom: 20px;
+    color: var(--content-primary);
+}
+
+.reveal h3 {
+    font-size: 1.1em;
+    text-transform: none;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+/* Slide backgrounds */
+.reveal .slides section {
+    text-align: left;
+}
+
+.reveal .slides section:first-child {
+    text-align: center;
+}
+
+.reveal .slides section:last-child {
+    text-align: center;
+}
+
+/* Strong emphasis */
+.reveal strong {
+    color: var(--color-accent-main);
+    font-weight: bold;
+}
+
+/* Paragraph spacing */
+.reveal p {
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+
+/* Notes section custom styling */
+.reveal aside.notes {
+    display: none;
+}
+
+/* Global content scaling */
+.reveal .slides {
+    zoom: 0.95;
+}
+
+.reveal .slides section {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 20px 40px !important;
+}
+
+/* Compact mode for text-heavy slides */
+.reveal .slides section.compact {
+    font-size: 0.85em;
+}
+
+.reveal .slides section.compact h2 {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+
+.reveal .slides section.compact h3 {
+    font-size: 1em;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.reveal .slides section.compact li {
+    margin: 5px 0;
+    font-size: 0.85em;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .reveal pre code {
+        font-size: 0.4em;
+    }
+
+    .comparison-table {
+        font-size: 0.45em;
+    }
+}
+
+/* Slide number styling */
+.reveal .slide-number {
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--color-accent-main);
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Custom progress bar */
+.reveal .progress {
+    background: rgba(0, 0, 0, 0.2);
+    height: 4px;
+}
+
+.reveal .progress span {
+    background: linear-gradient(90deg, var(--rest-color) 0%, var(--soap-color) 50%, var(--graphql-color) 100%);
+}
+
+/* Highlight important text */
+.reveal .highlight {
+    color: #ffd54f;
+    font-weight: bold;
+}
+
+/* Custom bullet points */
+.reveal ul li::marker {
+    color: var(--color-accent-main);
+}
+
+/* Link styles */
+.reveal a {
+    color: var(--color-accent-main);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.reveal a:hover {
+    color: #64b5f6;
+    border-bottom: 1px solid #64b5f6;
+}
+
+/* Speaker notes indicator (visible in presenter mode) */
+.reveal .has-notes {
+    position: relative;
+}
+
+.reveal .has-notes::after {
+    content: '📝';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.8em;
+    opacity: 0.3;
+}
+
+/* Yandex Practicum Logo */
+.practicum-logo {
+    position: absolute;
+    bottom: 0px;
+    right: 40px;
+    width: 180px;
+    height: auto;
+    opacity: 0.8;
+}
+
+/* REST Principles List */
+.rest-principles {
+    font-size: 0.9em;
+}
+
+.rest-principles ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.rest-principles li {
+    margin: 15px 0;
+    padding-left: 30px;
+    position: relative;
+}
+
+.rest-principles li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent-success);
+    font-weight: bold;
+    font-size: 1.2em;
+}

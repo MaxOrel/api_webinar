@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "ts-node src/app.ts",
     "dev": "ts-node-dev src/app.ts",
-    "profile:0x": "0x dist/app.js"
+    "profile:0x": "0x dist/app.js",
+    "seed": "ts-node src/scripts/seed.ts"
   },
   "author": "Maxim",
   "license": "ISC",
